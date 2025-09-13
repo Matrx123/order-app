@@ -1,0 +1,13 @@
+import { configureStore } from "@reduxjs/toolkit";
+import registerReducer from "./features/register/registerSlice";
+import loginReducer from "./features/login/loginSlice";
+
+export const store = configureStore({
+  reducer: {
+    registerReducer,
+    loginReducer,
+  },
+});
+
+export type AppDispatch = typeof store.dispatch;
+export type RootState = ReturnType<typeof store.getState>;
